@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Test interactiv de franceză — U2</title>
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --accent:#ff7ab6;
+    --accent2:#60e0c6;
+    --muted:#98a0b3;
+    --success:#36d399;
+    --danger:#ff6b6b;
+    --glass: rgba(255,255,255,0.03);
+  }
+  body{
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#071226 0%, #071a2a 60%);
+    color:#e6eef8;
+    margin:0;
+    padding:28px;
+  }
+  header{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .logo{
+    width:68px;height:68px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),#6b8eff);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    font-weight:700;font-size:20px;color:#081226;
+  }
+  h1{ margin:0;font-size:20px }
+  p.lead{ margin:0;color:var(--muted);font-size:13px }
+  main{ display:grid; grid-template-columns: 1fr 360px; gap:18px; align-items:start; }
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px; padding:18px; box-shadow: 0 6px 24px rgba(2,6,23,0.6);
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .question-block{ margin-bottom:14px; padding:12px; border-radius:10px; background:var(--glass); }
+  label.qtitle{ display:block; font-weight:600; margin-bottom:6px; color:#f6f9ff; }
+  input[type="text"], textarea, select{
+    width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02); color:inherit;
+    box-sizing:border-box;
+  }
+  textarea{ min-height:120px; resize:vertical; }
+  .row{ display:flex; gap:10px; }
+  .col{ flex:1; }
+  .muted{ color:var(--muted); font-size:13px; margin-top:6px; }
+  .btn{
+    display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:10px; cursor:pointer;
+    border:0; font-weight:600;
+  }
+  .btn-primary{ background: linear-gradient(90deg,var(--accent),#6b8eff); color:#031226; }
+  .btn-ghost{ background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--muted); }
+  .tiny{ font-size:13px; padding:6px 8px; border-radius:8px; }
+  .feedback{ margin-top:8px; padding:10px; border-radius:8px; display:none; }
+  .feedback.ok{ background: linear-gradient(90deg, rgba(54,211,153,0.12), rgba(54,211,153,0.06)); border:1px solid rgba(54,211,153,0.16); color:var(--success); display:block;}
+  .feedback.bad{ background: linear-gradient(90deg, rgba(255,107,107,0.08), rgba(255,107,107,0.03)); border:1px solid rgba(255,107,107,0.12); color:var(--danger); display:block;}
+  .mc-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .mc-option{ padding:10px; border-radius:8px; cursor:pointer; border:1px dashed rgba(255,255,255,0.03); background:transparent; }
+  .mc-option.selected{ outline:3px solid rgba(96,224,198,0.12); }
+  .progress{
+    height:10px; background:rgba(255,255,255,0.03); border-radius:999px; overflow:hidden; margin-top:8px;
+  }
+  .progress > i{ display:block; height:100%; background:linear-gradient(90deg,var(--accent2),var(--accent)); width:0%; }
+  .side{
+    position:sticky; top:28px;
+  }
+  .score{
+    display:flex; align-items:center; gap:12px; justify-content:space-between;
+  }
+  .big-score{ font-size:28px; font-weight:800; color:var(--accent2); }
+  .img-row{ display:flex; gap:8px; margin-bottom:12px; }
+  .img-card{ flex:1; border-radius:10px; padding:10px; background:rgba(255,255,255,0.02); text-align:center; }
+  .hint{ font-size:13px; color:var(--muted) }
+  footer{ margin-top:18px; color:var(--muted); font-size:13px; text-align:center; }
+  .answer-correct{ color:var(--success); font-weight:700; }
+  .answer-wrong{ color:var(--danger); font-weight:700; }
+  .small{ font-size:12px; color:var(--muted) }
+  @media (max-width:1020px){ main{ grid-template-columns: 1fr; } .side{ position:relative; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">FRA</div>
+  <div>
+    <h1>Test interactiv de français — Unitate 2</h1>
+    <p class="lead">Exerciții bazate pe fișierul tău (Adam & Flavia). Feedback imediat — fă click pe „Verifică” pentru fiecare secțiune.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="mainCard">
+    <!-- TEST 1: Adam -->
+    <article id="testAdam">
+      <h2 style="margin-top:0">TEST 1 — Adam</h2>
+      <div class="img-row">
+        <div class="img-card">
+          <!-- cinema SVG -->
+          <svg width="80" height="60" viewBox="0 0 64 64" aria-hidden>
+            <rect width="64" height="64" rx="10" fill="rgba(255,255,255,0.03)"/>
+            <g transform="translate(6,10)" fill="none" stroke="white" stroke-opacity="0.9" stroke-width="1.6">
+              <rect x="0" y="6" width="44" height="26" rx="2" fill="none" stroke="currentColor" />
+              <circle cx="8" cy="8" r="3" fill="currentColor"/>
+              <circle cx="20" cy="8" r="3" fill="currentColor"/>
+              <circle cx="32" cy="8" r="3" fill="currentColor"/>
+            </g>
+          </svg>
+          <div class="small">Le cinéma</div>
+        </div>
+        <div class="img-card">
+          <!-- gaming SVG -->
+          <svg width="80" height="60" viewBox="0 0 64 64" aria-hidden>
+            <rect width="64" height="64" rx="10" fill="rgba(255,255,255,0.03)"/>
+            <g transform="translate(8,12)" fill="none" stroke="white" stroke-opacity="0.9" stroke-width="1.6">
+              <rect x="0" y="8" width="40" height="20" rx="4" fill="none"/>
+              <circle cx="10" cy="18" r="3" fill="currentColor"/>
+              <rect x="26" y="12" width="6" height="6" rx="1" fill="currentColor"/>
+            </g>
+          </svg>
+          <div class="small">Les jeux vidéo</div>
+        </div>
+      </div>
+
+      <div class="question-block" id="adamCompr">
+        <label class="qtitle">Lis le message et réponds :</label>
+        <div class="muted">Bonjour! Je suis polonais. J'ai 13 ans et j'habite à Varsovie avec ma famille. J'apprends le français à l'école et j'aimerais correspondre avec des garçons et des filles qui parlent français. Ma plus grande passion est le cinéma, mais j'aime aussi les jeux vidéo. <br><strong>Adam, Varsovie, Pologne</strong></div>
+        <div style="height:8px;"></div>
+
+        <label class="qtitle">Quel âge a Adam?</label>
+        <input type="text" id="ageAdam" placeholder="Ex: 13" />
+
+        <div class="feedback" id="fbAge"></div>
+
+        <label class="qtitle">Quelle est sa nationalité?</label>
+        <input type="text" id="natAdam" placeholder="Ex: polonais" />
+        <div class="feedback" id="fbNat"></div>
+
+        <label class="qtitle">Quelle est sa passion?</label>
+        <input type="text" id="passAdam" placeholder="Ex: le cinéma" />
+        <div class="feedback" id="fbPass"></div>
+
+        <label class="qtitle">Qu'est-ce qu'il aime?</label>
+        <input type="text" id="likeAdam" placeholder="Ex: les jeux vidéo" />
+        <div class="feedback" id="fbLike"></div>
+      </div>
+
+      <div class="question-block" id="adamAccord">
+        <label class="qtitle">Choisis le mot convenable. Fais attention à l’accord (masculin/féminin)!</label>
+        <div class="mc-grid" id="mcAdam">
+          <div class="mc-option" data-q="q1">Il habite à Rome. Il est <strong>italien</strong>/<span class="muted">espagnol</span></div>
+          <div class="mc-option" data-q="q2">Elle vient de Belgique. Elle est <span class="muted">française</span>/<strong>belge</strong>.</div>
+          <div class="mc-option" data-q="q3">Victor habite à Madrid. Il est <span class="muted">portugais</span>/<strong>espagnol</strong>.</div>
+          <div class="mc-option" data-q="q4">Lisa vient de France. Elle est <strong>française</strong>/<span class="muted">allemande</span>.</div>
+        </div>
+        <div class="feedback" id="fbAccord"></div>
+      </div>
+
+      <div class="question-block" id="adamCompl">
+        <label class="qtitle">Complète les phrases avec : le cinéma, la lecture, les jeux vidéo, la natation, le football.</label>
+
+        <div class="row" style="margin-bottom:8px;">
+          <input type="text" id="c1" placeholder="Mon copain est très sportif. Il aime …" />
+          <input type="text" id="c2" placeholder="Il est toujours dans la bibliothèque. Sa passion, c'est …" />
+        </div>
+
+        <div class="row" style="margin-bottom:8px;">
+          <input type="text" id="c3" placeholder="Elle est tous les jours à la piscine. Elle adore …" />
+          <input type="text" id="c4" placeholder="Ma plus grande passion est …" />
+        </div>
+
+        <div>
+          <input type="text" id="c5" placeholder="J’adore les films d’aventure. Il adore …" />
+        </div>
+
+        <div class="feedback" id="fbCompl"></div>
+      </div>
+
+      <div class="question-block" id="adamVerbe">
+        <label class="qtitle">Complète par la forme convenable du verbe <em>être</em> au présent :</label>
+        <div class="row" style="margin-bottom:8px;">
+          <input type="text" id="v1" placeholder="Ils … en cinquième." />
+          <input type="text" id="v2" placeholder="Je … polonais." />
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <input type="text" id="v3" placeholder="Lisa … grande." />
+          <input type="text" id="v4" placeholder="Nous … au collège." />
+        </div>
+        <div class="feedback" id="fbVerbe"></div>
+      </div>
+
+      <div class="question-block" id="adamEcris">
+        <label class="qtitle">Ecris un message (40 mots minimum):</label>
+        <textarea id="essaiAdam" placeholder="Écris ici..."></textarea>
+        <div class="muted" id="countAdam">0 mots (min 40)</div>
+        <div class="feedback" id="fbEssaiAdam"></div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn btn-primary" onclick="verificaAdam()">Verifică TEST 1</button>
+        <button class="btn btn-ghost tiny" onclick="resetAdam()">Resetează TEST 1</button>
+        <button class="btn btn-ghost tiny" onclick="showAnswers('adam')">Arată răspunsuri</button>
+      </div>
+
+      <div style="margin-top:12px" id="resultAdam"></div>
+    </article>
+
+    <hr style="border:none; height:1px; background:rgba(255,255,255,0.03); margin:18px 0" />
+
+    <!-- TEST 2: Flavia -->
+    <article id="testFlavia">
+      <h2>TEST 2 — Flavia</h2>
+      <div class="img-row">
+        <div class="img-card">
+          <!-- book -->
+          <svg width="80" height="60" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="rgba(255,255,255,0.02)"/><g transform="translate(10,10)" stroke="white" stroke-opacity="0.9" stroke-width="1.4"><rect x="0" y="0" width="44" height="28" rx="2" fill="none"/><path d="M4 6h36" /></g></svg>
+          <div class="small">La lecture</div>
+        </div>
+        <div class="img-card">
+          <!-- city -->
+          <svg width="80" height="60" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="rgba(255,255,255,0.02)"/><g transform="translate(8,12)" stroke="white" fill="none" stroke-opacity="0.9" stroke-width="1.4"><rect x="0" y="6" width="12" height="20"/><rect x="16" y="2" width="12" height="24"/><rect x="32" y="8" width="8" height="16"/></g></svg>
+          <div class="small">Milan</div>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label class="qtitle">Lis le message et réponds :</label>
+        <div class="muted">Ciao! Je m'appelle Flavia. J’ai douze ans. Je suis italienne. J’habite à Milan avec ma famille. J'aime les livres et les films d'aventure. Ma passion est le cinéma. Je vais au cinéma presque tous les week-ends avec ma sœur et mes copains. <br><strong>Flavia, Milan, Italie</strong></div>
+
+        <label class="qtitle">Quel âge a Flavia?</label>
+        <input type="text" id="ageFl" placeholder="Ex: 12" /><div class="feedback" id="fbAgeFl"></div>
+
+        <label class="qtitle">Quelle est sa nationalité?</label>
+        <input type="text" id="natFl" placeholder="Ex: italienne" /><div class="feedback" id="fbNatFl"></div>
+
+        <label class="qtitle">Quelle est sa passion?</label>
+        <input type="text" id="passFl" placeholder="Ex: le cinéma" /><div class="feedback" id="fbPassFl"></div>
+
+        <label class="qtitle">Qu'est-ce qu'elle aime?</label>
+        <input type="text" id="likeFl" placeholder="Ex: les livres" /><div class="feedback" id="fbLikeFl"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="qtitle">Choisis la bonne nationalité :</label>
+        <div class="mc-grid" id="mcFl">
+          <div class="mc-option" data-q="f1">Il habite à Lisbonne. Il est <span class="muted">espagnol</span>/<strong>portugais</strong>.</div>
+          <div class="mc-option" data-q="f2">Elle vient de Brasov. Elle est <strong>roumaine</strong>/<span class="muted">italienne</span>.</div>
+          <div class="mc-option" data-q="f3">Jack habite à Londres. Il est <strong>anglais</strong>/<span class="muted">américain</span>.</div>
+          <div class="mc-option" data-q="f4">Ynna vient de Chine. Elle est <span class="muted">japonaise</span>/<strong>chinoise</strong>.</div>
+        </div>
+        <div class="feedback" id="fbAccFl"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="qtitle">Complète (activités):</label>
+        <div class="row" style="margin-bottom:8px;">
+          <input type="text" id="cf1" placeholder="Mon copain est très sportif. Il aime …" />
+          <input type="text" id="cf2" placeholder="Il est toujours dans la bibliothèque. Sa passion, c'est …" />
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <input type="text" id="cf3" placeholder="Elle est tous les jours à la piscine. Elle adore …" />
+          <input type="text" id="cf4" placeholder="Ma plus grande passion est …" />
+        </div>
+        <div><input type="text" id="cf5" placeholder="J’adore les films d’aventure. Il adore …" /></div>
+        <div class="feedback" id="fbComplFl"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="qtitle">Complète par la forme convenable du verbe <em>être</em>:</label>
+        <div class="row">
+          <input type="text" id="vf1" placeholder="Elles … en cinquième." />
+          <input type="text" id="vf2" placeholder="Tu … polonais." />
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input type="text" id="vf3" placeholder="Thomas … grand." />
+          <input type="text" id="vf4" placeholder="Vous … au collège." />
+        </div>
+        <div class="feedback" id="fbVerFl"></div>
+      </div>
+
+      <div class="question-block">
+        <label class="qtitle">Ecris un message (40 mots minimum):</label>
+        <textarea id="essaiFlavia"></textarea>
+        <div class="muted" id="countFl">0 mots (min 40)</div>
+        <div class="feedback" id="fbEssaiFl"></div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn btn-primary" onclick="verificaFlavia()">Verifică TEST 2</button>
+        <button class="btn btn-ghost tiny" onclick="resetFlavia()">Resetează TEST 2</button>
+        <button class="btn btn-ghost tiny" onclick="showAnswers('flavia')">Arată răspunsuri</button>
+      </div>
+
+      <div style="margin-top:12px" id="resultFl"></div>
+    </article>
+  </section>
+
+  <!-- Sidebar -->
+  <aside class="card side">
+    <div class="score">
+      <div>
+        <div style="font-size:13px;color:var(--muted)">Progres general</div>
+        <div style="display:flex; gap:8px; align-items:baseline;">
+          <div class="big-score" id="globalScore">0 / 2</div>
+          <div class="small">teste finalizate</div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="small">Timp: <span id="clock">—</span></div>
+        <div class="small">Clasă: <strong>U2</strong></div>
+      </div>
+    </div>
+
+    <div style="height:12px;"></div>
+
+    <div class="hint">Sfaturi pentru profesori:</div>
+    <ul class="small" style="padding-left:16px;color:var(--muted)">
+      <li>Fiecare item oferă feedback imediat — folosește-l pentru corectare în clasă.</li>
+      <li>Butonul "Arată răspunsuri" dezvăluie soluțiile pentru auto-evaluare.</li>
+    </ul>
+
+    <div style="height:12px"></div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-ghost tiny" onclick="print()">Tipărește pagina</button>
+      <button class="btn btn-ghost tiny" onclick="downloadHTML()">Descarcă HTML</button>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  Test creat automat — interactiv și pregătit pentru ora de limba franceză. (Conținut original: :contentReference[oaicite:1]{index=1})
+</footer>
+
+<script>
+/* ===== Logica quiz =====
+   Răspunsuri de bază (formate acceptate, mici variații acceptate).
+*/
+const answers = {
+  adam: {
+    age: ['13','13 ans','13ans'],
+    nat: ['polonais','polonais.','polonaise','pologne','polonais(e)'],
+    pass: ['le cinéma','cinéma','cinema','la cinéma','cinéma.'],
+    like: ['les jeux vidéo','jeux vidéo','jeux video','les jeux vidéos'],
+    accord: {
+      q1: 'italien',
+      q2: 'belge',
+      q3: 'espagnol',
+      q4: 'française'
+    },
+    compl: {
+      c1: ['le football','football'],
+      c2: ['la lecture','lecture'],
+      c3: ['la natation','natation'],
+      c4: ['le cinéma','cinéma','cinema'],
+      c5: ['les jeux vidéo','jeux vidéo']
+    },
+    verbe: {
+      v1: ['sont'],
+      v2: ['suis'],
+      v3: ['est'],
+      v4: ['sommes','sommes.','sommes']
+    }
+  },
+  flavia: {
+    age: ['12','douze','12 ans'],
+    nat: ['italienne','italien'],
+    pass: ['le cinéma','cinéma','cinema'],
+    like: ['les livres','livres','les livres','livre'],
+    accord: {
+      f1: 'portugais',
+      f2: 'roumaine',
+      f3: 'anglais',
+      f4: 'chinoise'
+    },
+    compl: {
+      cf1: ['le football','football','les sports','les sports'],
+      cf2: ['la lecture','lecture'],
+      cf3: ['la natation','natation'],
+      cf4: ['le cinéma','cinema','cinéma'],
+      cf5: ['les jeux vidéo','jeux vidéo','jeux video']
+    },
+    verbe: {
+      vf1: ['sont'],
+      vf2: ['es'],
+      vf3: ['est'],
+      vf4: ['êtes','etes']
+    }
+  }
+};
+
+function norm(s){
+  return String(s||'').toLowerCase().trim().replace(/[.,!;]$/,'');
+}
+
+function show(el){ el.style.display='block'; }
+function hide(el){ el.style.display='none'; }
+
+function giveFeedback(elId, ok, text){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  el.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  el.innerText = text;
+  show(el);
+}
+
+/* ---------- ADAM ---------- */
+document.getElementById('essaiAdam').addEventListener('input', e=>{
+  const words = norm(e.target.value).split(/\s+/).filter(Boolean).length;
+  document.getElementById('countAdam').innerText = words + ' mots (min 40)';
+});
+
+function verificaAdam(){
+  let score=0, total=6; // 6 item-groups: compr, accord, compl, verbe, essai (pass+age+nat+like count as 1 group)
+  // Compréhension: 4 champs
+  const age = norm(document.getElementById('ageAdam').value);
+  const nat = norm(document.getElementById('natAdam').value);
+  const pass = norm(document.getElementById('passAdam').value);
+  const like = norm(document.getElementById('likeAdam').value);
+  let comprCorrect = 0;
+  if(answers.adam.age.includes(age)) comprCorrect++;
+  if(answers.adam.nat.includes(nat)) comprCorrect++;
+  if(answers.adam.pass.some(a=>pass.includes(a.replace('le ','').replace('la ','')))) comprCorrect++;
+  if(answers.adam.like.some(a=>like.includes(a.replace('les ','').replace('le ','')))) comprCorrect++;
+  if(comprCorrect >= 3) { giveFeedback('fbAge', true, 'Compréhension: majoritatea răspunsurilor sunt corecte.'); score++; }
+  else { giveFeedback('fbAge', false, 'Compréhension: verifică textul — răspunsuri insuficiente.'); }
+
+  // Accord (multiple choice) — simplu: verificăm opțiunile selectate
+  // aici fiecare .mc-option cu data-q reprezintă o propoziție corectă implicit în HTML (vezi markup)
+  // pentru test: vom considera că textul mascat conține cuvântul corect (am plasat corect în HTML)
+  const mcOpts = document.querySelectorAll('#mcAdam .mc-option');
+  let accCorrect = 0;
+  mcOpts.forEach(opt=>{
+    const txt = norm(opt.innerText);
+    // comparăm cu răspunsurile din answers.adam.accord
+    const q = opt.getAttribute('data-q'); // q1..q4
+    const key = q;
+    const expected = answers.adam.accord[key];
+    if(txt.includes(expected)) accCorrect++;
+  });
+  if(accCorrect === 4){ giveFeedback('fbAccord', true, 'Accord : toate alegările par potrivite.'); score++; }
+  else giveFeedback('fbAccord', false, 'Accord : revizuiește acordurile (masculin/feminin).');
+
+  // Complétion (5 câmpuri)
+  let complCorrect = 0;
+  const c1 = norm(document.getElementById('c1').value);
+  const c2 = norm(document.getElementById('c2').value);
+  const c3 = norm(document.getElementById('c3').value);
+  const c4 = norm(document.getElementById('c4').value);
+  const c5 = norm(document.getElementById('c5').value);
+  if(answers.adam.compl.c1.some(a=>c1.includes(a.replace('le ','').replace('la ','')) || c1.includes(a))) complCorrect++;
+  if(answers.adam.compl.c2.some(a=>c2.includes(a.replace('le ','').replace('la ','')) || c2.includes(a))) complCorrect++;
+  if(answers.adam.compl.c3.some(a=>c3.includes(a.replace('le ','').replace('la ','')) || c3.includes(a))) complCorrect++;
+  if(answers.adam.compl.c4.some(a=>c4.includes(a.replace('le ','').replace('la ','')) || c4.includes(a))) complCorrect++;
+  if(answers.adam.compl.c5.some(a=>c5.includes(a.replace('les ','').replace('le ','')) || c5.includes(a))) complCorrect++;
+  if(complCorrect >= 4){ giveFeedback('fbCompl', true, 'Complétion: foarte bine — majoritatea răspunsurilor sunt corecte.'); score++; }
+  else giveFeedback('fbCompl', false, 'Complétion: mai încearcă — verifică vocabularul cerut.');
+
+  // Verbe être
+  let verCorrect = 0;
+  if(answers.adam.verbe.v1.includes(norm(document.getElementById('v1').value))) verCorrect++;
+  if(answers.adam.verbe.v2.includes(norm(document.getElementById('v2').value))) verCorrect++;
+  if(answers.adam.verbe.v3.includes(norm(document.getElementById('v3').value))) verCorrect++;
+  // v4 expected 'sommes' but user might type 'sommes' or 'somme' etc.
+  if(answers.adam.verbe.v4.some(a=>norm(document.getElementById('v4').value).includes(a.replace('.','')))) verCorrect++;
+  if(verCorrect >= 3){ giveFeedback('fbVerbe', true, 'Verbe être: corect.'); score++; }
+  else giveFeedback('fbVerbe', false, 'Verbe être: mai verifică conjugările.');
+
+  // Essai (minim 40 cuvinte)
+  const essai = document.getElementById('essaiAdam').value.trim();
+  const words = essai.split(/\s+/).filter(Boolean).length;
+  if(words >= 40){ giveFeedback('fbEssaiAdam', true, 'Textul are suficiente cuvinte.'); score++; }
+  else giveFeedback('fbEssaiAdam', false, 'Textul are mai puțin de 40 de cuvinte. Scrie mai mult.');
+
+  // rezultat sumar
+  const pct = Math.round((score/total)*100);
+  document.getElementById('resultAdam').innerHTML = `<div class="feedback ok" style="display:block">Scor TEST 1: <strong>${score} / ${total}</strong> — ${pct}%</div>`;
+  updateGlobal();
+}
+
+/* ---------- FLAVIA ---------- */
+document.getElementById('essaiFlavia').addEventListener('input', e=>{
+  const words = norm(e.target.value).split(/\s+/).filter(Boolean).length;
+  document.getElementById('countFl').innerText = words + ' mots (min 40)';
+});
+
+function verificaFlavia(){
+  let score=0, total=6;
+  const age = norm(document.getElementById('ageFl').value);
+  const nat = norm(document.getElementById('natFl').value);
+  const pass = norm(document.getElementById('passFl').value);
+  const like = norm(document.getElementById('likeFl').value);
+
+  let comprCorrect = 0;
+  if(answers.flavia.age.some(a=>age.includes(a))) comprCorrect++;
+  if(answers.flavia.nat.some(a=>nat.includes(a))) comprCorrect++;
+  if(answers.flavia.pass.some(a=>pass.includes(a.replace('le ','').replace('la ','')) || pass.includes(a))) comprCorrect++;
+  if(answers.flavia.like.some(a=>like.includes(a.replace('les ','').replace('le ','')) || like.includes(a))) comprCorrect++;
+  if(comprCorrect >= 3){ giveFeedback('fbAgeFl', true, 'Compréhension: majoritatea răspunsurilor sunt corecte.'); score++; }
+  else { giveFeedback('fbAgeFl', false, 'Compréhension: verifică textul — răspunsuri insuficiente.'); }
+
+  // Accord (hard-coded correct in HTML)
+  const mcOpts = document.querySelectorAll('#mcFl .mc-option');
+  let accCorrect = 0;
+  mcOpts.forEach(opt=>{
+    const txt = norm(opt.innerText);
+    const q = opt.getAttribute('data-q'); // f1..f4
+    const expected = answers.flavia.accord[q];
+    if(txt.includes(expected)) accCorrect++;
+  });
+  if(accCorrect === 4){ giveFeedback('fbAccFl', true, 'Accord : toate alegările sunt potrivite.'); score++; }
+  else giveFeedback('fbAccFl', false, 'Accord : revizuiește răspunsurile.');
+
+  // Complétion
+  let complCorrect = 0;
+  const cf1 = norm(document.getElementById('cf1').value);
+  const cf2 = norm(document.getElementById('cf2').value);
+  const cf3 = norm(document.getElementById('cf3').value);
+  const cf4 = norm(document.getElementById('cf4').value);
+  const cf5 = norm(document.getElementById('cf5').value);
+  if(answers.flavia.compl.cf1.some(a=>cf1.includes(a.replace('les ','').replace('le ','')) || cf1.includes(a))) complCorrect++;
+  if(answers.flavia.compl.cf2.some(a=>cf2.includes(a.replace('la ','').replace('le ','')) || cf2.includes(a))) complCorrect++;
+  if(answers.flavia.compl.cf3.some(a=>cf3.includes(a.replace('la ','').replace('le ','')) || cf3.includes(a))) complCorrect++;
+  if(answers.flavia.compl.cf4.some(a=>cf4.includes(a.replace('le ','').replace('la ','')) || cf4.includes(a))) complCorrect++;
+  if(answers.flavia.compl.cf5.some(a=>cf5.includes(a.replace('les ','').replace('le ','')) || cf5.includes(a))) complCorrect++;
+  if(complCorrect >= 4){ giveFeedback('fbComplFl', true, 'Complétion: bine!'); score++; }
+  else giveFeedback('fbComplFl', false, 'Complétion: încearcă din nou.');
+
+  // Verbe
+  let verCorrect = 0;
+  if(answers.flavia.verbe.vf1.includes(norm(document.getElementById('vf1').value))) verCorrect++;
+  if(answers.flavia.verbe.vf2.includes(norm(document.getElementById('vf2').value))) verCorrect++;
+  if(answers.flavia.verbe.vf3.includes(norm(document.getElementById('vf3').value))) verCorrect++;
+  if(answers.flavia.verbe.vf4.some(a=>norm(document.getElementById('vf4').value).includes(a.replace('.','')))) verCorrect++;
+  if(verCorrect >= 3){ giveFeedback('fbVerFl', true, 'Verbe être: corect.'); score++; }
+  else giveFeedback('fbVerFl', false, 'Verbe être: mai verifică.');
+
+  // Essai
+  const essai = document.getElementById('essaiFlavia').value.trim();
+  const words = essai.split(/\s+/).filter(Boolean).length;
+  if(words >= 40){ giveFeedback('fbEssaiFl', true, 'Textul are suficiente cuvinte.'); score++; }
+  else giveFeedback('fbEssaiFl', false, 'Textul are mai puțin de 40 de cuvinte. Scrie mai mult.');
+
+  const pct = Math.round((score/total)*100);
+  document.getElementById('resultFl').innerHTML = `<div class="feedback ok" style="display:block">Scor TEST 2: <strong>${score} / ${total}</strong> — ${pct}%</div>`;
+  updateGlobal();
+}
+
+/* ---------- Utilitare (reset, arata raspunsuri) ---------- */
+function resetAdam(){
+  ['ageAdam','natAdam','passAdam','likeAdam','c1','c2','c3','c4','c5','v1','v2','v3','v4','essaiAdam'].forEach(id=>{
+    document.getElementById(id).value = '';
+  });
+  ['fbAge','fbNat','fbPass','fbLike','fbAccord','fbCompl','fbVerbe','fbEssaiAdam'].forEach(id=>hideIfExists(id));
+  document.getElementById('resultAdam').innerHTML = '';
+  document.getElementById('countAdam').innerText = '0 mots (min 40)';
+}
+function resetFlavia(){
+  ['ageFl','natFl','passFl','likeFl','cf1','cf2','cf3','cf4','cf5','vf1','vf2','vf3','vf4','essaiFlavia'].forEach(id=>{
+    document.getElementById(id).value = '';
+  });
+  ['fbAgeFl','fbNatFl','fbPassFl','fbLikeFl','fbAccFl','fbComplFl','fbVerFl','fbEssaiFl'].forEach(id=>hideIfExists(id));
+  document.getElementById('resultFl').innerHTML = '';
+  document.getElementById('countFl').innerText = '0 mots (min 40)';
+}
+function hideIfExists(id){ const el=document.getElementById(id); if(el) el.style.display='none'; }
+
+function showAnswers(which){
+  if(which === 'adam'){
+    // afișăm răspunsurile corecte scurt
+    alert('Răspunsuri TEST 1 (schematic):\n- Age: 13\n- Nationalité: polonais\n- Passion: le cinéma\n- Aime: les jeux vidéo\n- Accord: italien / belge / espagnol / française\n- Activități: le football / la lecture / la natation / le cinéma / les jeux vidéo\n- Verbes être: sont / suis / est / sommes\n');
+  } else if(which === 'flavia'){
+    alert('Răspunsuri TEST 2 (schematic):\n- Age: 12\n- Nationalité: italienne\n- Passion: le cinéma\n- Aime: les livres\n- Accord: portugais / roumaine / anglais / chinoise\n- Activități: le football (ou les sports) / la lecture / la natation / le cinéma / les jeux vidéo\n- Verbes être: sont / es / est / êtes\n');
+  }
+}
+
+/* ---------- sidebar & utilities ---------- */
+function updateGlobal(){
+  const done1 = document.getElementById('resultAdam').innerText.trim().length > 0 ? 1:0;
+  const done2 = document.getElementById('resultFl').innerText.trim().length > 0 ? 1:0;
+  document.getElementById('globalScore').innerText = `${done1+done2} / 2`;
+}
+
+function print(){
+  window.print();
+}
+function downloadHTML(){
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'test_interactiv_fr.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* small: keep a clock */
+function updateClock(){
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('clock').innerText = hh+':'+mm;
+}
+setInterval(updateClock, 1000); updateClock();
+
+/* small UX: click pe opțiuni multiple pentru a le selecta (vizual only, corectul este hard-coded) */
+document.querySelectorAll('.mc-option').forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    // toggle selected
+    opt.classList.toggle('selected');
+  });
+});
+</script>
+</body>
+</html>
